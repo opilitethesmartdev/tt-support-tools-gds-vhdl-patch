@@ -38,8 +38,17 @@ def render_svg(
 
     library = gdstk.read_gds(gds)
     top_cells = library.top_level()
-    assert len(top_cells) == 1
-    top_cell = top_cells[0]
+
+    # SRAM macro GDS files may carry unreferenced internal library cells.
+    # The chip-level Tiny Tapeout cell is still the unique tt_um_* root;
+    # render that cell and its dependencies rather than the orphan macro cells.
+    tt_top_cells = [cell for cell in top_cells if cell.name.startswith("tt_um_")]
+    if len(tt_top_cells) == 1:
+        top_cell = tt_top_cells[0]
+    else:
+        assert len(top_cells) == 1
+        top_cell = top_cells[0]
+
     assert isinstance(top_cell, gdstk.Cell)
     cells = [top_cell] + [
         cell for cell in top_cell.dependencies(True) if isinstance(cell, gdstk.Cell)
