@@ -219,7 +219,7 @@ class GF180MCUDTech(Tech):
         r"^\s*gf180mcu_(?P<cell_lib>\S+)__(?P<cell_name>\S+)_(?P<cell_drive>\d+)"
     )
     netlist_type = "pnl"
-    project_top_metal_layer = "Metal4"
+    project_top_metal_layer = "Metal3"
     librelane_config = {
         # Temporary workaround for OpenROAD ODB-0445 in post-CTS repair_timing.
         # Keep the rest of the flow enabled so the next real failure is exposed.
